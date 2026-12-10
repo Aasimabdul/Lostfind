@@ -1,0 +1,16 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local secrets
+.env
+.env.*
+
+# Runtime databases and user uploads (not safe to commit)
+*.db
+*.sqlite
+*.sqlite3
+instance/
+uploads/
