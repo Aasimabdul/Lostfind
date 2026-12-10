@@ -48,10 +48,15 @@ This description reflects the inspected application structure; it does not claim
 
 Use the local URL shown by the development server. Review the `python/` directory and deployment files if the entry point differs in your checkout.
 
+## Release and privacy gate
+
+**Do not publish a release or deploy this repository with its current tracked data until it has been reviewed.** Multiple SQLite database files and files under `uploads/` are committed to the repository. Their contents have not yet been verified as synthetic/demo-only. Inspect database rows and uploaded images for names, contact details, precise locations, faces, or other personal information before deciding what can remain public.
+
+The `.gitignore` rules prevent future untracked local data from being added, but they do not remove files already tracked by Git or erase them from history. If any committed file contains private data, remove it from the repository in a reviewed change and assess whether Git history cleanup is required. Keep any needed local data backed up outside the repository first.
+
 ## Security and privacy checklist
 
 - **The current source contains a hard-coded Flask secret. Replace it with an environment-provided random secret before any deployment.**
-- Inspect committed SQLite databases and uploaded files. Remove any real personal data before making the repository public.
 - Lost-and-found reports may expose names, locations, contact details, or belongings. Collect the minimum necessary information and provide a clear removal process.
 - Add upload limits, content validation, CSRF protection, rate limiting, moderation, and a production WSGI server before public use.
 - Never publish passwords, session cookies, or private contact details in issues.
